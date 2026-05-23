@@ -465,11 +465,20 @@ h4,
     margin-bottom: 5px;
 }
 
-.host-details p {
+.host-details .host-role {
     color: var(--silver);
     font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.host-details .host-bio {
+    color: var(--white);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.9;
+    max-width: 400px;
 }
 
 .divider-slash {
