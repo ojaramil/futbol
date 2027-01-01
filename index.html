@@ -16,27 +16,12 @@
     </script>
 
     <title>Hablando de Fútbol | Gómez y López</title>
-    <!-- Fonts matching the logo style: Oswald (Condensed/Bold) + Roboto (Clean Sans) -->
+    <meta name="description" content="Tu conexión directa con las grandes ligas. Análisis táctico, debate sin filtros y la mejor cobertura de Europa y España por Signal Radio.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="premiere.css">
-    <link rel="stylesheet" href="player_ticker.css">
-    <link rel="stylesheet" href="ux_updates.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Open Graph / SEO -->
-    <meta property="og:title" content="Hablando de Fútbol | Gómez y López">
-    <meta property="og:description"
-        content="Tu conexión directa con las grandes ligas. Análisis táctico, debate sin filtros y la mejor cobertura de Europa y España por Signal Radio.">
-    <meta property="og:image" content="https://futbol.signalradio.club/portada-hablando.jpg">
-    <meta property="og:url" content="https://futbol.signalradio.club">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://futbol.signalradio.club/portada-hablando.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2027">
+    <link rel="icon" type="image/png" href="logo-hdf-3.png">
 
     <!-- Open Graph / SEO -->
     <meta property="og:title" content="Hablando de Fútbol | Gómez y López">
@@ -50,393 +35,113 @@
 </head>
 
 <body>
-
-    <!-- Broadcast Ticker -->
-    <div class="ticker-wrap">
-        <div class="ticker" id="news-ticker">
-            <div class="ticker-item">⚽ Cargando últimas noticias...</div>
-            <div class="ticker-item">Consulta los marcadores en la sección inferior.</div>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <div class="brand">
-                <!-- Navidad 2026: al terminar, volver a logo-hdf-3.png -->
-                <img src="logo-navidad.png" alt="Hablando de Fútbol, edición de Navidad" class="nav-logo">
-            </div>
-            <ul class="nav-links">
-                <li><a href="#inicio" class="active">Inicio</a></li>
-                <li><a href="#ultimos">Últimos Programas</a></li>
-                <li><a href="#noticias">Noticias</a></li>
-                <li><a href="#hosts">La Dupla</a></li>
-            </ul>
-            <div class="nav-actions">
-                <a href="#suscribirse" class="btn-broadcast">
-                    <i class="fas fa-satellite-dish"></i> Suscríbete
-                </a>
-                <div class="mobile-toggle">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero / Studio Section -->
-    <header id="inicio" class="hero-studio">
-        <!-- Background Elements -->
-        <div class="studio-lights"></div>
-        <div class="bg-rings"></div>
-
-        <div class="container hero-content">
-            <div class="hero-text">
-                <span class="broadcast-tag">SEÑAL EN VIVO</span>
-                <h1>HABLANDO <span class="outline-text">DE FÚTBOL</span></h1>
-                <h2 class="sub-headline">CON GÓMEZ Y LÓPEZ</h2>
-
-                <div class="premiere-box">
-                    <i class="fas fa-calendar-check"></i> TRANSMISIÓN DEL PROGRAMA: <br />
-                    <span class="p-date">DE JUEVES A JUEVES</span>
-                    <div class="p-times" style="font-size: 0.9rem; margin-top: 8px; color: #ffd700; font-weight: 400;">
-                        🇪🇸 21:00 | 🇦🇷 17:00 | 🇨🇴 15:00 | 🇲🇽 14:00
-                    </div>
-                </div>
-
-                <p class="hero-desc">
-                    Tu conexión directa con las grandes ligas. Análisis táctico, debate sin filtros y la mejor cobertura
-                    de Europa y España.
-                </p>
-                <div class="cta-group">
-                    <a href="#" class="btn-primary-solid">
-                        <i class="fas fa-play"></i> Ver Último Episodio
-                    </a>
-                    <a href="#" class="btn-outline-light" id="hero-listen-btn">
-                        <i class="fas fa-podcast"></i> Señal en Vivo
-                    </a>
-                </div>
-                <p class="live-signal-note"><i class="fas fa-info-circle"></i> Escuchas la programación general de
-                    Signal Radio.</p>
-
-                <div class="signal-radio-wrapper">
-                    <p class="signal-text">TRANSMITIDO POR:</p>
-                    <a href="https://signalradio.club" target="_blank" rel="noopener noreferrer">
-                        <img src="logo-4-5.png" alt="Signal Radio"
-                            title="Visitar Signal Radio | Una iniciativa de Asperger para Asperger" class="signal-logo">
-                    </a>
-                </div>
-
-                <!-- App Download Section -->
-                <div class="app-downloads"
-                    style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
-                    <p class="app-label"><i class="fas fa-mobile-alt"></i> DESCARGA LA APP DE SIGNAL RADIO</p>
-                    <div class="app-buttons">
-                        <a href="https://apps.apple.com/app/signal-radio/id6758902221" target="_blank"
-                            class="app-btn apple">
-                            <svg viewBox="0 0 384 512" width="24" height="24" fill="currentColor">
-                                <path
-                                    d="M318.7 268.7c25.5-13.4 64.2-37.4 64.2-95.2 0-1.8-.1-3.7-.4-5.3-37.2 1.3-75.1 27.6-96.8 53.6-19.7 23.4-36.9 61.2-30.1 94.6 34.6 1.8 77.5-24.9 98-50.5-25.2-12.8-59.5-25.8-94.6-28.7-27.4-2.1-55.3 5-78.2 21.1-23.7 17.5-31.5 50.8-19.1 77.7 20.3 43.1 55.4 100.2 99.7 100.2 25.4 0 35.8-17.6 67.5-17.6 31.5 0 40 17.6 67.1 17.6 27.8 0 63.8-57.5 73.1-79-19.1-8.5-44.5-22.3-51.5-42.9-7-20.6-2.9-46.6 9.8-63.7-22.1-45-72.2-61.9-92.4-61.9-20.2 0-46.6 7-66.2 21-19.3 14-41.2 38-66.7 38-23.7 0-48.4-23.4-69-53-43.1-61.6-43.1-163 1.2-226.7 30-43.1 84.1-55.7 114.9-55.7 33.3 0 58.7 15.2 81.3 15.2 21.6 0 54.3-19.3 90.7-19.3 43.4 0 77.7 22.2 97.4 56.4-5.3 2.9-32.2 18.7-32.2 56.4 0 46.8 40.9 66.2 41.5 66.5-.4 1.8-1.2 4.1-2 7.1z" />
-                            </svg>
-                            <div class="btn-text">
-                                <small>Disponible en</small>
-                                <span>App Store</span>
-                            </div>
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=org.aspergerparaasperger.and6974f562d6ecc"
-                            target="_blank" class="app-btn google">
-                            <svg viewBox="0 0 512 512" width="24" height="24" fill="currentColor">
-                                <path
-                                    d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
-                            </svg>
-                            <div class="btn-text">
-                                <small>Disponible en</small>
-                                <span>Google Play</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-graphic">
-                <img src="hero_mic.png" alt="Micrófono de Estudio" class="hero-mic-img">
-            </div>
+    <header class="cabecera cristal">
+        <div class="caja">
+            <!-- Año nuevo 2027: al terminar, volver a logo-hdf-3.png -->
+            <a class="logo" href="#inicio"><img src="logo-2027.png" alt="Hablando de Fútbol, feliz 2027" width="383" height="400"></a>
+            <nav class="menu" id="menu">
+                <a href="#partidos">Partidos</a>
+                <a href="#dupla">La dupla</a>
+                <a href="#noticias">Noticias</a>
+            </nav>
+            <button class="boton" type="button" data-escuchar>Escuchar</button>
+            <button class="abrir-menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
         </div>
     </header>
 
-    <!-- Match Center Section -->
-    <section class="match-section">
-        <div class="container">
-            <!-- Mobile Tabs Navigation -->
-            <div class="match-tabs">
-                <button class="tab-btn active" data-tab="results">
-                    <i class="fas fa-futbol"></i> RESULTADOS
-                </button>
-                <button class="tab-btn" data-tab="schedule">
-                    <i class="fas fa-calendar-alt"></i> AGENDA
-                </button>
-            </div>
-
-            <div class="match-grid-tabs">
-                <!-- Content: Recent Results -->
-                <div class="match-col tab-content active" id="results">
-                    <h3 class="desktop-only"><i class="fas fa-futbol"></i> ÚLTIMOS RESULTADOS</h3>
-                    <!-- Aquí se insertarán los resultados desde main.js vía Vercel -->
-                    <div id="results-container">
-                        <div class="score-card">
-                            <span class="match-teams">Cargando partidos...</span>
-                            <span class="match-score">-</span>
-                        </div>
+    <main>
+        <section class="entrada" id="inicio">
+            <div class="caja">
+                <div>
+                    <span class="vivo">Señal en vivo</span>
+                    <h1>Hablando <span>de fútbol</span> <small>Con Gómez y López</small></h1>
+                    <p class="descripcion">Tu conexión directa con las grandes ligas. Análisis táctico, debate sin filtros y la mejor cobertura de Europa y España.</p>
+                    <div class="acciones">
+                        <button class="boton" type="button" data-escuchar>Escuchar en vivo</button>
+                        <a class="boton neutro" href="#partidos">Ver partidos</a>
                     </div>
+                    <p class="nota">Escuchas la programación general de Signal Radio.</p>
                 </div>
-
-                <!-- Content: Schedule -->
-                <div class="match-col tab-content" id="schedule">
-                    <h3 class="desktop-only"><i class="fas fa-calendar-alt"></i> PRÓXIMOS PARTIDOS</h3>
-
-                    <div class="timezone-legend">
-                        <small><i class="fas fa-globe-americas"></i> HORARIOS:</small>
-                        <span>🇲🇽 CDMX</span>
-                        <span>🇨🇴 COL</span>
-                        <span>🇻🇪 VEN</span>
-                        <span>🇦🇷 ARG</span>
-                        <span>🇪🇸 ESP</span>
-                    </div>
-
-                    <!-- Aquí se insertarán los partidos por venir -->
-                    <div id="schedule-container">
-                        <div class="schedule-item">
-                            <div class="schedule-match">Cargando próximos partidos...</div>
-                        </div>
-                    </div>
-
-                    <div class="hispano-zones">
-                        <p>🕒 Referencia Zonas:</p>
-                        <div class="zone-grid">
-                            <span>🇲🇽 CDMX (-1h)</span>
-                            <span>🇨🇴 COL (Ref)</span>
-                            <span>🇻🇪 VEN (+1h)</span>
-                            <span>🇪🇸 BCN/MAD (+6h)</span>
-                        </div>
-                    </div>
+                <div class="foto"><img src="hero_mic.png" alt="Micrófono de estudio con forma de balón, en un estadio iluminado" width="640" height="640"></div>
+                <div class="horario">
+                    <p>Transmisión del programa <strong>De jueves a jueves</strong> <span id="hora-local">3:00 PM, hora de Bogotá</span></p>
+                    <ul class="paises" id="paises"></ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Content Grid -->
-    <section id="ultimos" class="section-gray">
-        <div class="container">
-            <div class="section-title">
-                <i class="fas fa-video"></i>
-                <h2>PROGRAMAS RECIENTES</h2>
-            </div>
-
-            <div class="grid-3">
-                <!-- Ep 1 -->
-                <article class="episode-card">
-                    <div class="card-thumb video-facade" data-id="eY9noTCZfOk">
-                        <img src="https://img.youtube.com/vi/eY9noTCZfOk/maxresdefault.jpg" alt="Video Thumbnail">
-                        <div class="play-overlay"><i class="fas fa-play"></i></div>
-                    </div>
-                    <div class="card-body">
-                        <span class="category-pill">LA LIGA</span>
-                        <h3>Real Madrid 2-1 Rayo: Mbappé y Vini Decisivos</h3>
-                        <p class="date">Publicado hace 2 días</p>
-                    </div>
-                </article>
-
-                <!-- Ep 2 -->
-                <article class="episode-card">
-                    <div class="card-thumb video-facade" data-id="HurVoT7L1I8">
-                        <img src="https://img.youtube.com/vi/HurVoT7L1I8/maxresdefault.jpg" alt="Video Thumbnail">
-                        <div class="play-overlay"><i class="fas fa-play"></i></div>
-                    </div>
-                    <div class="card-body">
-                        <span class="category-pill">COPA DEL REY</span>
-                        <h3>Previa Cuartos: ¿Podrá el Albacete con el Barça?</h3>
-                        <p class="date">Publicado hace 3 días</p>
-                    </div>
-                </article>
-
-                <!-- Ep 3 -->
-                <article class="episode-card">
-                    <div class="card-thumb video-facade" data-id="EosQ-_Ck8is">
-                        <img src="https://img.youtube.com/vi/EosQ-_Ck8is/maxresdefault.jpg" alt="Video Thumbnail">
-                        <div class="play-overlay"><i class="fas fa-play"></i></div>
-                    </div>
-                    <div class="card-body">
-                        <span class="category-pill">PREMIER</span>
-                        <h3>Man. United vs Tottenham: Duelo en la Cumbre</h3>
-                        <p class="date">Publicado hace 1 día</p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hosts Banner -->
-    <section id="hosts" class="hosts-strip">
-        <div class="container">
-            <div class="hosts-layout">
-                <div class="host-profile">
-                    <div class="avatar-ring">
-                        <img src="lopez.jpg" alt="López" class="host-img">
-                    </div>
-                    <div class="host-details">
-                        <h3>LÓPEZ</h3>
-                        <p class="host-role">Analista Táctico</p>
-                        <p class="host-bio">Joven aficionado al fútbol desde el 2011. Vivo en Caracas y soy del Real Madrid 🤍💛 y del Caracas FC ❤️🤍🖤. Mi pasión me la transmitieron mis amigos y mi padre. Mi ídolo histórico es Cristiano Ronaldo dos Santos Aveiro, y actualmente mi jugador favorito es Kylian Mbappé, jugador de mi Real Madrid 🤍💛. ¡HALA MADRID Y NADA MÁS!</p>
-                    </div>
+        <section class="seccion partidos" id="partidos">
+            <div class="caja">
+                <h2>Partidos</h2>
+                <p>Todas las horas están en tu hora local.</p>
+                <div class="pestanas" role="group" aria-label="Partidos">
+                    <button type="button" aria-pressed="true" data-ver="agenda">Próximos</button>
+                    <button type="button" aria-pressed="false" data-ver="resultados">Resultados</button>
                 </div>
-
-                <div class="divider-slash"></div>
-
-                <div class="host-profile">
-                    <div class="host-details right-align">
-                        <h3>GÓMEZ</h3>
-                        <p class="host-role">Narrador Principal</p>
-                        <p class="host-bio">Joven aficionado al fútbol desde el 2012. Vivo en Barcelona y soy hincha del FC Barcelona 💙❤️, el Albacete 🤍🤍 y el Nottingham Forest ❤️❤️. Mi pasión me la transmitieron mi padre y Lionel Andrés Messi Cuccittini. Actualmente mi jugador favorito es Pedri, un jugón del mejor club del mundo 💙❤️.</p>
-                    </div>
-                    <div class="avatar-ring">
-                        <img src="gomez.jpg" alt="Gómez" class="host-img">
-                    </div>
+                <div class="columnas">
+                    <div class="visible" id="agenda"><h3>Próximos partidos</h3><div class="datos"><p class="vacio">Cargando la agenda…</p></div></div>
+                    <div id="resultados"><h3>Últimos resultados</h3><div class="datos"><p class="vacio">Cargando los resultados…</p></div></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- News Config -->
-    <section id="noticias" class="section-light">
-        <div class="container">
-            <div class="section-title dark-mode">
-                <i class="fas fa-newspaper"></i>
-                <h2>TITULARES DE LA SEMANA</h2>
+        <section class="seccion dupla" id="dupla">
+            <div class="caja">
+                <h2>La dupla</h2>
+                <ul>
+                    <li>
+                        <header><img src="lopez.jpg" alt="" width="1024" height="1024" loading="lazy"><div><h3>López</h3><p>Analista táctico</p></div></header>
+                        <p>Joven aficionado al fútbol desde el 2011. Vivo en Caracas y soy del Real Madrid 🤍💛 y del Caracas FC ❤️🤍🖤. Mi pasión me la transmitieron mis amigos y mi padre. Mi ídolo histórico es Cristiano Ronaldo dos Santos Aveiro, y actualmente mi jugador favorito es Kylian Mbappé, jugador de mi Real Madrid 🤍💛. ¡HALA MADRID Y NADA MÁS!</p>
+                    </li>
+                    <li>
+                        <header><img src="gomez.jpg" alt="" width="1024" height="1024" loading="lazy"><div><h3>Gómez</h3><p>Narrador principal</p></div></header>
+                        <p>Joven aficionado al fútbol desde el 2012. Vivo en Barcelona y soy hincha del FC Barcelona 💙❤️, el Albacete 🤍🤍 y el Nottingham Forest ❤️❤️. Mi pasión me la transmitieron mi padre y Lionel Andrés Messi Cuccittini. Actualmente mi jugador favorito es Pedri, un jugón del mejor club del mundo 💙❤️.</p>
+                    </li>
+                </ul>
             </div>
-            <div class="news-list" id="sports-news-container">
-                <a href="#" class="news-item">
-                    <span class="news-num"><i class="fas fa-spinner fa-spin"></i></span>
-                    <div class="news-content">
-                        <h4>Cargando titulares oficiales...</h4>
-                        <p>Buscando las últimas noticias deportivas en este momento.</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Production Credits -->
-    <section class="production-credits">
-        <div class="container studio-credits-container">
-            <h4 class="credits-label">UNA PRODUCCIÓN ORIGINAL DE</h4>
-            <div class="credits-logos">
-                <a href="https://aspergerparaasperger.org" target="_blank" class="credit-pair"
-                    style="text-decoration: none; color: inherit;">
-                    <img src="logo-apa.png" alt="Asperger para Asperger" class="credit-logo">
-                    <div class="credit-text">
-                        <span>ASPERGER PARA ASPERGER</span>
-                        <small>Inclusión & Desarrollo</small>
-                    </div>
-                </a>
-                <div class="credit-divider"></div>
-                <div class="credit-pair">
-                    <img src="logo-4-5.png" alt="Signal Radio" class="credit-logo">
-                    <div class="credit-text">
-                        <span>SIGNAL RADIO</span>
-                        <small>La Señal Neurodivergente</small>
-                    </div>
-                </div>
+        <section class="seccion titulares" id="noticias">
+            <div class="caja">
+                <h2>Titulares de la semana</h2>
+                <ul class="lista" id="titulares"><li class="vacio">Cargando los titulares…</li></ul>
             </div>
-            <p class="credits-disclaimer">
-                <i class="fas fa-hand-holding-heart highlight"></i> Fomentando la inclusión laboral y visibilizando el
-                talento neurodivergente
-            </p>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <h2>HDF <span class="highlight">G&L</span></h2>
-                    <p>Contenidos deportivos con pasión y análisis.</p>
-                    <p class="production-tag"
-                        style="font-size:0.8rem; color:#666; margin-top:5px; text-transform:uppercase;">Producido por
-                        <a href="https://aspergerparaasperger.org" target="_blank"
-                            style="color: inherit; text-decoration: underline;">Asperger para Asperger</a>
-                    </p>
-                </div>
-                <div class="footer-links">
-                    <a href="#">Contacto</a>
-                    <a href="#">Publicidad</a>
-                    <a href="#">Aviso Legal</a>
-                </div>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-spotify"></i></a>
+    <footer class="pie">
+        <div class="caja">
+            <div class="creditos">
+                <a href="https://www.aspergerparaasperger.org/"><img src="logo-apa.png" alt="Asperger para Asperger" width="350" height="250" loading="lazy"></a>
+                <a href="https://signalradio.club"><img src="logo-4-5.png" alt="Signal Radio" width="1080" height="500" loading="lazy"></a>
+                <p>Una producción original de Asperger para Asperger y Signal Radio. Fomentamos la inclusión laboral y damos visibilidad al talento neurodivergente.</p>
+                <div class="acciones">
+                    <a class="boton neutro" href="https://apps.apple.com/app/signal-radio/id6758902221">App Store</a>
+                    <a class="boton neutro" href="https://play.google.com/store/apps/details?id=org.aspergerparaasperger.and6974f562d6ecc">Google Play</a>
                 </div>
             </div>
-            <div class="copyright">
-                © 2024 Hablando de Fútbol. Todos los derechos reservados.
-            </div>
+            <nav>
+                <a href="https://instagram.com/aspergerparaasperger">Instagram</a>
+                <a href="https://x.com/paraasperger">X</a>
+                <a href="https://www.aspergerparaasperger.org/politica-de-privacidad/">Privacidad</a>
+                <a href="https://www.aspergerparaasperger.org/terminos-y-condiciones/">Términos</a>
+                <a href="mailto:info@aspergerparaasperger.org">Contacto</a>
+            </nav>
+            <p class="derechos">© 2027 Hablando de Fútbol. Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <!-- Persistent Radio Player -->
-    <div class="fixed-player" id="fixed-player">
-        <div class="container player-wrapper">
-            <div class="player-left">
-                <a href="https://signalradio.club" target="_blank" class="p-logo-box">
-                    <img src="logo2.jpg" alt="Signal Radio">
-                </a>
-                <div class="p-info">
-                    <span class="p-label"><i class="fas fa-satellite-dish"></i> SIGNAL RADIO</span>
-                    <div class="player-ticker-mask">
-                        <div class="player-ticker-track">
-                            <span>📻 Primera emisora neuro-inclusiva</span>
-                            <span class="ticker-sep">•</span>
-                            <span>📢 Bolsa de Empleo Iberoamericano Auténticamente Capaces</span>
-                            <span class="ticker-sep">•</span>
-                            <span>🛍️ Tienda con Causa: Talento Neurodivergente</span>
-                            <span class="ticker-sep">•</span>
-                            <span>🤝 Club y Networking</span>
-                            <span class="ticker-sep">•</span>
-                            <!-- Duplicate for loop -->
-                            <span>📻 Primera emisora neuro-inclusiva</span>
-                            <span class="ticker-sep">•</span>
-                            <span>📢 Bolsa de Empleo Iberoamericano Auténticamente Capaces</span>
-                            <span class="ticker-sep">•</span>
-                            <span>🛍️ Tienda con Causa: Talento Neurodivergente</span>
-                            <span class="ticker-sep">•</span>
-                            <span>🤝 Club y Networking</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="player-center">
-                <button id="main-play-btn" class="p-play-btn">
-                    <i class="fas fa-play"></i>
-                </button>
-            </div>
-
-            <div class="player-right">
-                <div class="p-volume">
-                    <i class="fas fa-volume-up" id="mute-btn"></i>
-                    <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8">
-                </div>
-            </div>
-
-            <audio id="radio-stream" preload="none"
-                title="Signal Radio: Primera emisora neuro-amigable y neuro-inclusiva">
-                <source src="https://signalradio.aspergerparaasperger.org/listen/signal_radio/radio.mp3"
-                    type="audio/mpeg">
-            </audio>
-        </div>
+    <div class="reproductor cristal">
+        <button class="tocar" id="tocar" type="button" aria-label="Escuchar">
+            <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l16 9-16 9z"/></svg>
+            <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+        </button>
+        <p><strong>Signal Radio</strong><br><span id="estado" role="status">Lista para escuchar</span></p>
+        <label>Volumen <input type="range" id="volumen" min="0" max="1" step="0.05" value="0.8"></label>
     </div>
+    <audio id="radio" preload="none"></audio>
 
-    <script src="main.js?v=4"></script>
+    <script src="main.js?v=2027"></script>
 </body>
 
 </html>

@@ -1,351 +1,125 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Mobile Menu Toggle
-    const mobileToggle = document.querySelector('.mobile-toggle');
-    const navLinks = document.querySelector('.nav-links');
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const crear = (etiqueta, texto, clase) => {
+    const el = document.createElement(etiqueta);
+    if (texto !== undefined) el.textContent = texto;
+    if (clase) el.className = clase;
+    return el;
+};
 
-    if (mobileToggle) {
-        mobileToggle.addEventListener('click', () => {
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '100%';
-                navLinks.style.left = '0';
-                navLinks.style.width = '100%';
-                navLinks.style.background = 'var(--navy-dark)';
-                navLinks.style.padding = '20px';
-                navLinks.style.zIndex = '999';
-            } else {
-                navLinks.removeAttribute('style');
-            }
-        });
+/* ---------- Horario del programa: 3:00 PM de Bogotá (UTC-5 todo el año) ---------- */
+const emision = new Date();
+emision.setUTCHours(20, 0, 0, 0);
+const hora = (timeZone) => emision.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone });
+$('#hora-local').textContent = `a las ${hora()} en tu hora local`;
+$('#paises').append(...[['España', 'Europe/Madrid'], ['Argentina', 'America/Argentina/Buenos_Aires'], ['Venezuela', 'America/Caracas'], ['Colombia', 'America/Bogota'], ['México', 'America/Mexico_City']].map(([pais, zona]) => {
+    const li = crear('li', pais);
+    li.append(crear('b', hora(zona)));
+    return li;
+}));
+
+/* ---------- Menú y pestañas ---------- */
+const menu = $('#menu'), abrirMenu = $('#abrir-menu');
+const ponerMenu = (si) => { menu.classList.toggle('abierto', si); abrirMenu.setAttribute('aria-expanded', si); };
+abrirMenu.addEventListener('click', () => ponerMenu(!menu.classList.contains('abierto')));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) ponerMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ponerMenu(false); });
+$$('[data-ver]').forEach((b) => b.addEventListener('click', () => {
+    $$('[data-ver]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $$('.columnas > div').forEach((c) => c.classList.toggle('visible', c.id === b.dataset.ver));
+}));
+
+/* ---------- Radio ---------- */
+const radio = $('#radio');
+const TEXTOS = { conectando: 'Conectando…', vivo: 'En vivo', pausa: 'En pausa', error: 'No pudimos conectar. Intenta de nuevo.' };
+let estado = '';
+const sonando = () => estado === 'vivo' || estado === 'conectando';
+function poner(nuevo) {
+    estado = nuevo;
+    document.body.classList.toggle('sonando', sonando());
+    $('#estado').textContent = TEXTOS[nuevo];
+    $('#tocar').setAttribute('aria-label', sonando() ? 'Pausar' : 'Escuchar');
+}
+function escuchar() {
+    if (sonando()) return;
+    radio.src = 'https://signalradio.aspergerparaasperger.org/listen/signal_radio/radio.mp3'; // recargar para retomar en vivo
+    poner('conectando');
+    radio.play().catch((e) => { if (e.name !== 'AbortError') poner('error'); });
+}
+function pausar() {
+    radio.pause();
+    radio.removeAttribute('src'); // deja de descargar la señal
+    radio.load();
+    poner('pausa');
+}
+radio.volume = $('#volumen').value;
+radio.addEventListener('playing', () => poner('vivo'));
+radio.addEventListener('waiting', () => { if (estado === 'vivo') poner('conectando'); });
+radio.addEventListener('pause', () => { if (estado === 'vivo') pausar(); }); // pausa desde el sistema o los audífonos
+radio.addEventListener('error', () => { if (radio.hasAttribute('src')) poner('error'); });
+$('#tocar').addEventListener('click', () => (sonando() ? pausar() : escuchar()));
+$$('[data-escuchar]').forEach((b) => b.addEventListener('click', escuchar));
+$('#volumen').addEventListener('input', (e) => { radio.volume = e.target.value; });
+if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Signal Radio', artist: 'Primera emisora neuro-amigable y neuro-inclusiva de origen hispano y alcance global', album: 'Hablando de Fútbol', artwork: [{ src: 'logo2.jpg', sizes: '1080x1080', type: 'image/jpeg' }] });
+    navigator.mediaSession.setActionHandler('play', escuchar);
+    navigator.mediaSession.setActionHandler('pause', pausar);
+}
+
+/* ---------- Partidos y titulares ---------- */
+async function pedir(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return r.json();
+}
+function marcador({ score }) {
+    const pen = score.penalties;
+    if (pen?.home != null && pen?.away != null) return `${score.regularTime?.home ?? 0} (${pen.home}) - ${score.regularTime?.away ?? 0} (${pen.away})`;
+    return `${score.fullTime?.home ?? '-'} - ${score.fullTime?.away ?? '-'}`;
+}
+const cuando = ({ utcDate }) => {
+    const f = new Date(utcDate);
+    return `${f.toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' })}, ${f.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+};
+async function pintarPartidos(id, url, dato, clase, vacio) {
+    const caja = $(`#${id} .datos`);
+    try {
+        const grupos = (await pedir(url)).filter((g) => g.matches?.length);
+        caja.replaceChildren(...grupos.flatMap((g) => {
+            const ul = crear('ul');
+            ul.append(...g.matches.map((m) => {
+                const li = crear('li');
+                li.append(crear('span', `${m.homeTeam.shortName || m.homeTeam.name} vs. ${m.awayTeam.shortName || m.awayTeam.name}`), crear('span', dato(m), clase));
+                return li;
+            }));
+            return [crear('h4', g.name), ul];
+        }));
+        if (!grupos.length) caja.append(crear('p', vacio, 'vacio'));
+    } catch (e) {
+        console.error(e);
+        caja.replaceChildren(crear('p', 'No pudimos cargar los partidos. Recarga la página para intentarlo de nuevo.', 'vacio'));
     }
+}
+pintarPartidos('agenda', '/api/football?status=SCHEDULED&cache=3', cuando, '', 'No hay partidos programados en los próximos 10 días.');
+pintarPartidos('resultados', '/api/football?status=FINISHED&cache=2', marcador, 'marcador', 'No hay resultados de los últimos 10 días en estas ligas.');
 
-    // Smooth Scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth'
-                });
-
-                // Close mobile menu
-                if (window.innerWidth <= 768) {
-                    navLinks.style.display = 'none';
-                    navLinks.removeAttribute('style');
-                }
-            }
-        });
-    });
-
-    // --- Radio Player Logic ---
-    const playerContainer = document.getElementById('fixed-player');
-    const playBtn = document.getElementById('main-play-btn');
-    const audio = document.getElementById('radio-stream');
-    const heroListenBtn = document.getElementById('hero-listen-btn');
-    const volumeSlider = document.getElementById('volume-slider');
-
-    // Safety check if elements exist
-    if (playerContainer && playBtn && audio) {
-        const playIcon = playBtn.querySelector('i');
-        let isPlaying = false;
-
-        // Setup Media Session immediately if available
-        if ('mediaSession' in navigator) {
-            navigator.mediaSession.metadata = new MediaMetadata({
-                title: 'Signal Radio',
-                artist: 'Primera emisora neuro-amigable y neuro-inclusiva de origen hispano y alcance global',
-                album: 'Hablando de Fútbol',
-                artwork: [
-                    { src: 'https://futbol.signalradio.club/logo2.jpg', sizes: '512x512', type: 'image/jpeg' },
-                    { src: 'https://futbol.signalradio.club/logo2.jpg', sizes: '96x96', type: 'image/jpeg' }
-                ]
-            });
-
-            navigator.mediaSession.setActionHandler('play', function () { togglePlay(); });
-            navigator.mediaSession.setActionHandler('pause', function () { togglePlay(); });
-            navigator.mediaSession.setActionHandler('stop', function () { togglePlay(); });
-        }
-
-        function togglePlay() {
-            if (isPlaying) {
-                audio.pause();
-                playIcon.classList.remove('fa-pause');
-                playIcon.classList.add('fa-play');
-                // Optional: pulsating effect removal
-                playBtn.style.animation = 'none';
-                isPlaying = false;
-
-                // Update playback state
-                if ('mediaSession' in navigator) {
-                    navigator.mediaSession.playbackState = "paused";
-                }
-            } else {
-                audio.play().then(() => {
-                    playIcon.classList.remove('fa-play');
-                    playIcon.classList.add('fa-pause');
-                    playBtn.style.animation = 'pulse 2s infinite';
-                    isPlaying = true;
-                    playerContainer.classList.add('active');
-
-                    // Update playback state
-                    if ('mediaSession' in navigator) {
-                        navigator.mediaSession.playbackState = "playing";
-                    }
-                }).catch(err => {
-                    console.error('Playback error:', err);
-                    alert('No se pudo iniciar la reproducción. Revisa tu conexión.');
-                });
-            }
-        }
-
-        // Hero Button Trigger
-        if (heroListenBtn) {
-            heroListenBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                if (!isPlaying) togglePlay();
-                playerContainer.classList.add('active');
-            });
-        }
-
-        // Main Play Button
-        playBtn.addEventListener('click', togglePlay);
-
-        // Volume Control
-        if (volumeSlider) {
-            volumeSlider.addEventListener('input', (e) => {
-                audio.volume = e.target.value;
-            });
-        }
-
-        // Auto-show player after delay
-        setTimeout(() => {
-            playerContainer.classList.add('active');
-        }, 1500);
+(async () => {
+    const lista = $('#titulares');
+    try {
+        const { articles } = await pedir('/api/news?v=2');
+        lista.replaceChildren(...articles.slice(0, 5).map((n) => {
+            const li = crear('li'), a = crear('a'), div = crear('div');
+            a.href = /^https:/.test(n.link) ? n.link : '#noticias';
+            div.append(crear('h3', n.title), crear('p', n.desc));
+            a.append(div);
+            a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>');
+            li.append(a);
+            return li;
+        }));
+        if (!articles.length) lista.append(crear('li', 'Ahora no hay titulares. Vuelve más tarde.', 'vacio'));
+        else lista.after(Object.assign(crear('p', 'Titulares del diario AS. Cada enlace abre la noticia en as.com.'), { style: 'margin-top:16px' }));
+    } catch (e) {
+        console.error(e);
+        lista.replaceChildren(crear('li', 'No pudimos cargar los titulares. Recarga la página para intentarlo de nuevo.', 'vacio'));
     }
-
-    // --- UX Updates: Tabs & Video Facades ---
-
-    // 1. Mobile Match Tabs Logic
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const matchCols = document.querySelectorAll('.match-col');
-
-    if (tabBtns.length > 0) {
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Remove active class from all buttons and cols
-                tabBtns.forEach(b => b.classList.remove('active'));
-                matchCols.forEach(c => c.classList.remove('active'));
-
-                // Add active to clicked button
-                btn.classList.add('active');
-
-                // Show corresponding content
-                const tabId = btn.getAttribute('data-tab');
-                const targetCol = document.getElementById(tabId);
-                if (targetCol) {
-                    targetCol.classList.add('active');
-                }
-            });
-        });
-    }
-
-    // 2. Lite YouTube Facade Logic
-    const videoFacades = document.querySelectorAll('.video-facade');
-
-    videoFacades.forEach(facade => {
-        facade.addEventListener('click', function () {
-            if (this.querySelector('iframe')) return; // Already loaded
-
-            const videoId = this.getAttribute('data-id');
-            const iframe = document.createElement('iframe');
-
-            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-            iframe.title = 'YouTube video player';
-            iframe.frameBorder = '0';
-            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-            iframe.allowFullscreen = true;
-
-            // Style iframe to fill container
-            iframe.style.position = 'absolute';
-            iframe.style.top = '0';
-            iframe.style.left = '0';
-            iframe.style.width = '100%';
-            iframe.style.height = '100%';
-
-            this.appendChild(iframe);
-            const playOverlay = this.querySelector('.play-overlay');
-            if (playOverlay) playOverlay.style.display = 'none';
-        });
-    });
-
-    // 3. Obtener resultados de fútbol (Vía Vercel Serverless Function Bulk)
-    const loadFootballResults = async () => {
-        const resultsContainer = document.getElementById('results-container');
-        if (!resultsContainer) return;
-
-        resultsContainer.innerHTML = '<div class="score-card"><span class="match-teams">Cargando resultados globales...</span></div>';
-
-        try {
-            // Añadimos cache=2 para evitar el caché erróneo anterior de Vercel
-            const response = await fetch('/api/football?status=FINISHED&cache=2');
-            if (!response.ok) throw new Error('Network response was not ok');
-            const data = await response.json(); // Array de categorías
-
-            resultsContainer.innerHTML = '';
-
-            data.forEach(category => {
-                resultsContainer.innerHTML += `<h4 style="margin: 20px 0 10px; color: var(--navy-dark); font-family: var(--font-display); font-size: 1.1rem; border-bottom: 2px solid var(--sky-blue); padding-bottom: 5px;">${category.name}</h4>`;
-
-                if (category.matches && category.matches.length > 0) {
-                    category.matches.forEach(match => {
-                        const homePens = match.score.penalties?.home;
-                        const awayPens = match.score.penalties?.away;
-
-                        const scoreText = (homePens !== undefined && awayPens !== undefined)
-                            ? `${match.score.regularTime?.home ?? 0}(${homePens}) - ${match.score.regularTime?.away ?? 0}(${awayPens})`
-                            : `${match.score.fullTime?.home ?? '-'} - ${match.score.fullTime?.away ?? '-'}`;
-
-                        const homeName = match.homeTeam.shortName || match.homeTeam.name;
-                        const awayName = match.awayTeam.shortName || match.awayTeam.name;
-
-                        resultsContainer.innerHTML += `
-                            <div class="score-card">
-                                <span class="match-teams">${homeName} vs ${awayName}</span>
-                                <span class="match-score">${scoreText}</span>
-                            </div>
-                        `;
-                    });
-                } else {
-                    resultsContainer.innerHTML += '<div class="score-card"><span class="match-teams" style="color: #666; font-size: 0.9em;">Sin partidos en los últimos 10 días</span></div>';
-                }
-            });
-
-        } catch (error) {
-            console.error('Error cargando resultados globales:', error);
-            resultsContainer.innerHTML = '<div class="score-card"><span class="match-teams">Error al cargar marcadores</span><span class="match-score">-</span></div>';
-        }
-    };
-
-    // Llamamos la función al final
-    loadFootballResults();
-
-    // 4. Obtener la agenda de los próximos partidos (Bulk)
-    const loadFootballSchedule = async () => {
-        const scheduleContainer = document.getElementById('schedule-container');
-        if (!scheduleContainer) return;
-
-        scheduleContainer.innerHTML = '<div class="schedule-item"><div class="schedule-match">Cargando agenda global...</div></div>';
-
-        try {
-            // Añadimos cache=2 para forzar los nuevos query params con TIMED
-            const response = await fetch('/api/football?status=SCHEDULED&cache=3');
-            if (!response.ok) throw new Error('Network response was not ok');
-            const data = await response.json();
-
-            scheduleContainer.innerHTML = '';
-
-            data.forEach(category => {
-                scheduleContainer.innerHTML += `<h4 style="margin: 20px 0 10px; color: var(--navy-dark); font-family: var(--font-display); font-size: 1.1rem; border-bottom: 2px solid var(--sky-blue); padding-bottom: 5px;">${category.name}</h4>`;
-
-                if (category.matches && category.matches.length > 0) {
-                    category.matches.forEach(match => {
-                        const dateObj = new Date(match.utcDate);
-                        const options = { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
-                        const localDate = dateObj.toLocaleDateString('es-ES', options).toUpperCase();
-
-                        const homeName = match.homeTeam.shortName || match.homeTeam.name;
-                        const awayName = match.awayTeam.shortName || match.awayTeam.name;
-
-                        scheduleContainer.innerHTML += `
-                            <div class="schedule-item" style="padding: 10px 15px; margin-bottom: 10px; border-bottom: 1px solid #efefef; background: white; border-radius: 4px;">
-                                <div class="schedule-match" style="font-family: var(--font-display); font-size: 1.1rem; color: var(--navy-dark);">${homeName} vs ${awayName}</div>
-                                <div class="schedule-time-group" style="margin-top: 5px;">
-                                    <span class="date-badge" style="background: var(--navy-dark); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; border-left: 3px solid var(--sky-blue);">${localDate} (Local)</span>
-                                </div>
-                            </div>
-                        `;
-                    });
-                } else {
-                    scheduleContainer.innerHTML += '<div class="schedule-item"><div class="schedule-match" style="color: #666; font-size: 0.9em;">Sin partidos en los próximos 10 días</div></div>';
-                }
-            });
-
-        } catch (error) {
-            console.error('Error cargando la agenda:', error);
-            scheduleContainer.innerHTML = '<div class="schedule-item"><div class="schedule-match" style="color: red;">Error al cargar la agenda</div></div>';
-        }
-    };
-
-    loadFootballSchedule();
-
-    // 5. Cargar Titulares RSS completos (Ticker + Sección de abajo)
-    const loadNewsTicker = async () => {
-        const tickerContainer = document.getElementById('news-ticker');
-        const newsContainer = document.getElementById('sports-news-container');
-
-        try {
-            const response = await fetch('/api/news');
-            if (response.ok) {
-                const data = await response.json();
-
-                if (data.articles && data.articles.length > 0) {
-
-                    // Actualizar Ticker Superior
-                    if (tickerContainer) {
-                        tickerContainer.innerHTML = '';
-                        // Solo tomamos los titulos para el ticker
-                        data.articles.forEach(article => {
-                            tickerContainer.innerHTML += `<div class="ticker-item">⚽ ${article.title}</div>`;
-                        });
-                        tickerContainer.innerHTML += `<div class="ticker-item">Sigue la programación habitual en Signal Radio</div>`;
-                    }
-
-                    // Actualizar Sección Inferior (Solo si existe)
-                    if (newsContainer) {
-                        newsContainer.innerHTML = '';
-                        // Mostramos solo los primeros 3 para no romper el diseño en la web
-                        data.articles.slice(0, 3).forEach((article, index) => {
-                            const formattedNum = (index + 1).toString().padStart(2, '0');
-                            newsContainer.innerHTML += `
-                                <a href="${article.link}" target="_blank" rel="noopener noreferrer" class="news-item">
-                                    <span class="news-num">${formattedNum}</span>
-                                    <div class="news-content">
-                                        <h4>${article.title}</h4>
-                                        <p>${article.desc}</p>
-                                    </div>
-                                    <i class="fas fa-external-link-alt arrow" style="font-size: 0.8rem;"></i>
-                                </a>
-                            `;
-                        });
-                    }
-                }
-            }
-        } catch (error) {
-            console.error('Error cargando noticias RSS:', error);
-            if (tickerContainer) {
-                tickerContainer.innerHTML = `
-                    <div class="ticker-item">⚽ Consulta los marcadores tras la última jornada.</div>
-                    <div class="ticker-item">Sigue la programación habitual en Signal Radio.</div>
-                `;
-            }
-            if (newsContainer) {
-                newsContainer.innerHTML = `
-                    <a href="#" class="news-item">
-                        <span class="news-num">!</span>
-                        <div class="news-content">
-                            <h4>Error temporal de conexión</h4>
-                            <p>No se han podido actualizar las noticias en este momento.</p>
-                        </div>
-                    </a>
-                `;
-            }
-        }
-    };
-
-    loadNewsTicker();
-
-    console.log('Hablando de Futbol - Official Colors Loaded');
-});
+})();

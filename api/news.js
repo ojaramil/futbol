@@ -1,6 +1,7 @@
 export default async function handler(req, res) {
-    // Fuente confiable de noticias de Fútbol (Diario MARCA como ejemplo)
-    const rssUrl = 'https://e00-marca.uecdn.es/rss/futbol.xml';
+    // Diario AS. El canal anterior (MARCA) dejó de actualizarse y servía titulares de 2025.
+    const rssUrl = 'https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/';
+    const SEMANA = 7 * 24 * 60 * 60 * 1000;
 
     try {
         const response = await fetch(rssUrl);
@@ -16,8 +17,12 @@ export default async function handler(req, res) {
 
         const newsList = [];
 
-        for (let i = 0; i < Math.min(items.length, 6); i++) {
-            const item = items[i];
+        for (const item of items) {
+            if (newsList.length === 6) break;
+
+            // Nada con más de una semana: mejor sin titulares que con titulares viejos
+            const fecha = Date.parse(item.match(/<pubDate>(.*?)<\/pubDate>/)?.[1]);
+            if (!(Date.now() - fecha < SEMANA)) continue;
 
             // TITULO
             const titleMatch = item.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/) || item.match(/<title>(.*?)<\/title>/);
@@ -33,7 +38,7 @@ export default async function handler(req, res) {
                 // Limpiar descripción básica
                 let desc = descMatch && descMatch[1] ? descMatch[1] : 'Sigue la última hora del deporte rey.';
                 desc = desc.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
-                if (desc.length > 90) desc = desc.substring(0, 87) + '...';
+                if (desc.length > 180) desc = desc.slice(0, 180).replace(/\s+\S*$/, '') + '…';
 
                 // Filtramos "Exclusiva MARCA" u otros ruidos
                 if (title.length > 5) {
@@ -44,14 +49,6 @@ export default async function handler(req, res) {
                     });
                 }
             }
-        }
-
-        if (newsList.length === 0) {
-            newsList.push({
-                title: '⚽ Signal Radio | Tu conexión directa con las grandes ligas',
-                link: '#',
-                desc: 'Consulta los marcadores y próxima jornada en nuestra zona inferior.'
-            });
         }
 
         // Cache 1 hora
